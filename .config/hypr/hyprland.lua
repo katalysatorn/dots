@@ -1,5 +1,5 @@
 require("katalysatorn.monitors")
--- require("katalysatorn.programs")
+require("katalysatorn.programs")
 -- require("katalysatorn.autostart")
 -- require("katalysatorn.env")
 -- require("katalysatorn.permissions")

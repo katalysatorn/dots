@@ -1,0 +1,6 @@
+local terminal = "kitty"
+local menu = "wofi --show drun ~/.config/wofi/config --style ~/.config/wofi/mocha.css"
+local files = "dolphin"
+local browser = "flatpak run app.zen_browser.zen"
+local lock = "swaylock"
+local bar = "wayle panel start"
