@@ -1,7 +1,7 @@
 require("katalysatorn.monitors")
 require("katalysatorn.autostart")
 require("katalysatorn.env")
--- require("katalysatorn.permissions")
+require("katalysatorn.permissions")
 -- require("katalysatorn.look")
 -- require("katalysatorn.layout")
 -- require("katalysatorn.input")
