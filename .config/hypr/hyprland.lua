@@ -9,3 +9,9 @@ require("katalysatorn.nvidia")
 require("katalysatorn.permissions")
 require("katalysatorn.windowRules")
 require("katalysatorn.xwayland")
+
+hl.config({
+    ecosystem = {
+        no_donation_nag = true
+    }
+})
