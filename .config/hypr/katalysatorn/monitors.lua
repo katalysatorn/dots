@@ -3,18 +3,13 @@ hl.monitor({
     output = "desc:Xiaomi Corporation Mi monitor 5505610094638",
     mode = "preferred",
     -- mode = "3440x1440@180", - Will try above first to see if it auto-picks correctly
+    vrr = 1
 })
 
 hl.workspace_rule({
     workspace = "1",
     monitor = "desc:Xiaomi Corporation Mi monitor 5505610094638",
     default = true
-})
-
-hl.config({
-    misc = {
-        vrr = 1
-    }
 })
 
 -- Lenovo Group Limited LEN T22i-10 V5R92476
