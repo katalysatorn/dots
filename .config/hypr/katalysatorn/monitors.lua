@@ -1,3 +1,4 @@
+-- Xiaomi Corporation Mi monitor 5505610094638
 hl.monitor({
     output = "desc:Xiaomi Corporation Mi monitor 5505610094638",
     mode = "preferred",
@@ -10,6 +11,13 @@ hl.workspace_rule({
     default = true
 })
 
+hl.config({
+    misc = {
+        vrr = 1
+    }
+})
+
+-- Lenovo Group Limited LEN T22i-10 V5R92476
 hl.monitor({
     output = "desc:Lenovo Group Limited LEN T22i-10 V5R92476",
     mode = "preferred",
@@ -22,7 +30,6 @@ hl.workspace_rule({
     monitor = "desc:Lenovo Group Limited LEN T22i-10 V5R92476",
     default = true
 })
-
 
 -- Catchall for any other monitors
 hl.monitor({
