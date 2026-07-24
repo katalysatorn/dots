@@ -75,3 +75,4 @@ export GPG_TTY=$(tty)
 export EDITOR=nvim
 export AUR_PAGER=nvim
 
+export PATH="$PATH:/home/katalysatorn/.local/bin"
