@@ -62,10 +62,6 @@ alias ga='git add .'
 alias gp='git push'
 alias :wq='exit'
 
-# Shell integrations
-eval "$(fzf --zsh)"
-eval "$(zoxide init --cmd cd zsh)"
-
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
@@ -75,3 +71,8 @@ export EDITOR=nvim
 export AUR_PAGER=nvim
 
 export PATH="$PATH:/home/katalysatorn/.local/bin"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Shell integrations
+eval "$(fzf --zsh)"
+eval "$(zoxide init --cmd cd zsh)"
