@@ -49,11 +49,12 @@ It reloads live, so never restart its container for content changes.
 
 - Docs root: `/opt/stacks/docs/data/`. Each top-level folder is one project; each `.md` file is one page.
 - The site is public and read-only in the browser. Write only via files or the authenticated API.
-- On this machine, prefer writing files under the docs root directly.
-- Otherwise use the HTTP API. `$DOCS_HUB_URL` and `$DOCS_HUB_TOKEN` are set in your environment:
-  `curl -fsS -X PUT -H "Authorization: Bearer $DOCS_HUB_TOKEN" --data-binary @page.md "$DOCS_HUB_URL/api/raw/<project>/<path>.md"`
+- On the PC, prefer writing files under the docs root directly.
+- Otherwise (e.g. on the laptop) use the HTTP API. `$DOCS_HUB_URL` is set in your environment.
+  The token is `$DOCS_HUB_TOKEN` where set; on the laptop it lives in the macOS Keychain instead. Read it inline, only inside the request:
+  `curl -fsS -X PUT -H "Authorization: Bearer $(security find-generic-password -s docs-hub-token -w)" --data-binary @page.md "$DOCS_HUB_URL/api/raw/<project>/<path>.md"`
   (`DELETE` the same way removes; `GET /api/raw/...`, `/api/tree?project=<name>`, `/api/search?q=...` need no token).
-- Never print, echo or write `$DOCS_HUB_TOKEN`'s value anywhere. Always reference it by variable name.
+- Never print, echo, store in a variable or file, or write the token's value anywhere. Always reference it by variable name or the inline `security` call.
 - Conventions:
   1. Use one project folder per repo or service, named lowercase-kebab-case.
   2. Each project has a `README.md` that starts with `# Title`, then a one-paragraph summary (shown on the home page).
