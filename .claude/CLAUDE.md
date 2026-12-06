@@ -51,7 +51,7 @@ All project documentation lives in each project's own repo, under `docs/`. docs-
 - When you build or significantly change a project, create or update its pages under `docs/`.
 - docs-hub syncs on every push to the default branch (GitHub webhook to `/api/sync`), and every 15 minutes as a fallback.
 - History is git: page history, old versions and release views (`?v=1.0.0`) come from commits and `vX.Y.Z` tags. Don't stamp `version:`/`commit:` frontmatter.
-- Adding a project: add the repo to `projects.json` in docs-hub's data folder on the PC, with `"private": true` when the repo is private. Add the repo's push webhook (`https://docs.katalysatorn.xyz/api/sync`, content type JSON, push events only). Its secret is docs-hub's `API_TOKEN`; pipe it from the PC's `.env` straight into `gh api`, never printed.
+- Adding a project: add the repo to `projects.json` in docs-hub's data folder on the PC. Privacy follows the GitHub repo automatically (private repo = private docs); set `"private"` only to override. Add the repo's webhook (`https://docs.katalysatorn.xyz/api/sync`, content type JSON, events `push` and `repository`). Its secret is docs-hub's `API_TOKEN`; pipe it from the PC's `.env` straight into `gh api`, never printed.
 - Sync now by hand: `curl -fsS -X POST -H "Authorization: Bearer $(security find-generic-password -s docs-hub-token -w)" "$DOCS_HUB_URL/api/sync?project=<name>"` (on the PC use `$DOCS_HUB_TOKEN`). Never print, echo, store in a variable or file, or write the token's value anywhere.
 - Reads need no token: `GET $DOCS_HUB_URL/api/raw/<project>/<page>.md`, `/api/tree?project=<name>`, `/api/search?q=...`, `/api/history?path=...`. Private projects need the token on reads too.
 - Conventions:
@@ -76,6 +76,7 @@ Everything is versioned with [Semantic Versioning 2.0.0](https://semver.org) (`M
 ## Git, repos and licensing
 
 - Always commit your work. Never leave changes uncommitted at the end of a task.
+- Commit changes that only edit a `TODO.md` directly on `main` and push them. No branch, PR or test instance needed.
 - New GitHub repos are private unless the user says otherwise (`gh repo create <name> --private`).
 - License every project under the Katalysatorn Noncommercial License 1.0.0, unless the user says otherwise:
   - Copy `~/.claude/LICENSE.md` unchanged to the repo root as `LICENSE.md`. Never make a project-specific copy.
