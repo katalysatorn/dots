@@ -99,7 +99,16 @@ Re-read this file (`~/.claude/CLAUDE.md`) and the repo's `CLAUDE.md` before doin
 
 ## Finishing a piece of work
 
-When you finish a piece of work in a repo that has a `TODO.md`, make the last line of your reply the next open item in it (e.g. `Next TODO: Notifications`), or say the list is empty.
+When you finish a piece of work, end your reply with the next 3 open items across all `TODO.md` files: the workspace one (`~/r/TODO.md`) and each repo's. Take them in each file's order, and name the repo for each:
+
+```
+Next TODOs:
+1. ~/r: Turn the git-checkout stacks into plain deploy folders
+2. workouts: App first: native iOS app
+3. OneTicket: ...
+```
+
+If fewer than 3 are open, list those and say the rest are empty.
 
 ## Tests before every commit and PR
 
