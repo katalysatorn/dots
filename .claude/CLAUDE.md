@@ -40,48 +40,28 @@ I develop on my MacBook laptop (this Claude Code window). My PC is more powerful
 - Run builds on the PC: Docker images, cargo/npm builds, heavy test suites. Only builds that need macOS (iOS/macOS apps, Xcode, signing) run on the laptop.
 - Reach the PC with `ssh katalysatorn@phiseus` (over Tailscale, usually on; SSH key already set up). If it is unreachable, say so; don't fall back to building on the laptop unasked.
 - Repos live under `~/r` on both machines. Production deployments live under `/opt/stacks` on the PC.
-- `/opt/stacks` (docs-hub included) exists only on the PC, not on the laptop.
+- Production only ever pulls published images from GHCR (`ghcr.io/katalysatorn/...`). No git checkouts and no local builds under `/opt/stacks`; build and test elsewhere.
+- There are no non-production instances. Test each change on a temporary test instance instead (see "Test instance for every PR").
 
 ## Project documentation: docs-hub
 
-All project documentation lives in the self-hosted docs-hub at http://localhost:3200.
-It reloads live, so never restart its container for content changes.
+All project documentation lives in each project's own repo, under `docs/`. docs-hub (`$DOCS_HUB_URL`, http://localhost:3200 on the PC) shows the `docs/` folder of each repo's default branch.
 
-- Docs root: `/opt/stacks/docs/data/`. Each top-level folder is one project; each `.md` file is one page.
-- The site is public and read-only in the browser. Write only via files or the authenticated API.
-- On the PC, prefer writing files under the docs root directly.
-- Otherwise (e.g. on the laptop) use the HTTP API. `$DOCS_HUB_URL` is set in your environment.
-  The token is `$DOCS_HUB_TOKEN` where set; on the laptop it lives in the macOS Keychain instead. Read it inline, only inside the request:
-  `curl -fsS -X PUT -H "Authorization: Bearer $(security find-generic-password -s docs-hub-token -w)" --data-binary @page.md "$DOCS_HUB_URL/api/raw/<project>/<path>.md"`
-  (`DELETE` the same way removes; `GET /api/raw/...`, `/api/tree?project=<name>`, `/api/search?q=...` need no token).
-- Never print, echo, store in a variable or file, or write the token's value anywhere. Always reference it by variable name or the inline `security` call.
-- If docs-hub is unreachable (site down, or the PC off), skip the docs update. Add a line to the repo's `TODO.md` naming the project and pages to update, and say so in your reply. Don't queue writes or retry in a loop.
+- Write docs as files under `docs/` in the repo, and commit them in the same PR as the change they describe. There is no write API.
+- When you build or significantly change a project, create or update its pages under `docs/`.
+- docs-hub syncs on every push to the default branch (GitHub webhook to `/api/sync`), and every 15 minutes as a fallback.
+- History is git: page history, old versions and release views (`?v=1.0.0`) come from commits and `vX.Y.Z` tags. Don't stamp `version:`/`commit:` frontmatter.
+- Adding a project: add the repo to `projects.json` in docs-hub's data folder on the PC, with `"private": true` when the repo is private. Add the repo's push webhook (`https://docs.katalysatorn.xyz/api/sync`, content type JSON, push events only). Its secret is docs-hub's `API_TOKEN`; pipe it from the PC's `.env` straight into `gh api`, never printed.
+- Sync now by hand: `curl -fsS -X POST -H "Authorization: Bearer $(security find-generic-password -s docs-hub-token -w)" "$DOCS_HUB_URL/api/sync?project=<name>"` (on the PC use `$DOCS_HUB_TOKEN`). Never print, echo, store in a variable or file, or write the token's value anywhere.
+- Reads need no token: `GET $DOCS_HUB_URL/api/raw/<project>/<page>.md`, `/api/tree?project=<name>`, `/api/search?q=...`, `/api/history?path=...`. Private projects need the token on reads too.
 - Conventions:
-  1. Use one project folder per repo or service, named lowercase-kebab-case.
-  2. Each project has a `README.md` that starts with `# Title`, then a one-paragraph summary (shown on the home page).
-  3. Before writing, check the existing tree. Update existing pages instead of creating near-duplicates.
-  4. Link between pages with relative links (`[setup](setup.md)`). Put images in the project, e.g. `images/`.
+  1. Name docs-hub projects in lowercase-kebab-case, one per repo or service.
+  2. `docs/README.md` starts with `# Title`, then a one-paragraph summary (shown on the home page).
+  3. Check the existing pages first. Update them instead of creating near-duplicates.
+  4. Link between pages with relative links (`[setup](setup.md)`). Put images under `docs/`, e.g. `docs/images/`.
   5. Prefix files with `01-`, `02-` when order matters.
   6. Keep docs deployment-agnostic: write for people who deploy the project themselves. Never name my hosts, domains, paths, reverse proxy or identity provider instance; use `localhost:<port>` and placeholders such as `https://workouts.example.com`.
-  7. Pin each project that documents a codebase to the release it describes, in the frontmatter at the very top of the project's `README.md` (not on other pages):
-     ```markdown
-     ---
-     version: <release, tag or package version, if the project has one>
-     commit: <output of `git rev-parse HEAD` in the documented repo, or the PR's merge commit>
-     ---
-     ```
-     Every page save is stamped with these values. Page-level `version:`/`commit:` is ignored.
-     Leave out `version:` if the project has no releases. Leave out `commit:` only if the project is not in git.
-- History is automatic: docs-hub saves every version of every page (API or file edit). Never delete `data/.history/`.
-  - `GET /api/history?path=<project>/<page>.md`: versions of one page.
-  - `GET /api/history?project=<name>&commit=<sha>` (or `&version=1.0.0`): page changes made for one commit or release.
-  - `GET /api/raw/<project>/<page>.md?rev=<rev>`: an old version.
-  - `GET /api/raw/<project>/<page>.md?version=1.0.0`: the page as it was for a release.
-  - Before updating a project's docs, read `commit:` in its README. Then diff the code from that commit to `HEAD` to find what changed.
-- Readers browse older releases at `/p/<project>/<page>?v=1.0.0`, so never rewrite a released version's docs in place.
-  For a new release or merged PR: first bump `version:`/`commit:` in the project README, then update only the pages that changed. Other pages carry forward.
-- When you build or significantly change a project, create or update its docs-hub pages.
-- Full guide: `/opt/stacks/docs/data/docs-hub/README.md`.
+- Full guide: the `docs-hub` project (`docs/README.md` in the docs-hub repo).
 
 ## Versioning: SemVer
 
@@ -102,16 +82,15 @@ Everything is versioned with [Semantic Versioning 2.0.0](https://semver.org) (`M
   - Add a `## License` section to the README: source-available under the [Katalysatorn Noncommercial License 1.0.0](LICENSE.md); free for personal, hobby, study and research use, and for charities, schools, educational institutions and public research organizations; commercial and government use needs a paid license (email me@katalysatorn.xyz).
   - When `~/.claude/LICENSE.md` changes, update the copy in every project that uses it.
 
-## Examples on non-prod for every PR
+## Test instance for every PR
 
-When you open a PR (or push a change to one) in a repo that has a non-production instance, deploy the PR's code there and add example data that shows the change, so the user can look at it right away:
+The flow for every change: I implement it, start a test instance, give the user its URL, the user tests, and I merge once the user says it is good.
 
-- Deploy to non-prod as early as possible, as soon as the change builds and its tests pass, so the user can look while you finish (examples, docs, PR). Redeploy after later changes. Don't add extra builds or checks just to deploy sooner: it must not cost more tokens.
-- Only if a non-prod instance exists (e.g. a separate non-prod checkout or container, or one named in the repo's `CLAUDE.md` or memory). Never create one just for this, and never touch production.
-- Create the examples the way a user would, through the app's API or UI, so they look real (who, when, side effects). Don't write to the database directly unless there is no other way.
-- Make them easy to find: a recognisable prefix such as `[Example]` or `Example:`, and enough variety to show every case the PR covers (including edge cases).
-- Keep existing non-prod data. Add to it; don't reset or overwrite it.
-- In your reply and the PR description, list the examples with direct links so the user can open them.
+- As soon as the change builds and its tests pass, start a test instance of the PR's code, preferably on the PC (`phiseus`), or on the laptop when it needs macOS. Tell the user its URL as `phiseus:<port>` (or `localhost:<port>`), in the reply and the PR description.
+- Use a free port and a name that shows the repo and PR (e.g. container `oneticket-pr82`). Give it its own data; never use or touch production data, containers or `/opt/stacks`.
+- Redeploy it after later changes. Don't add extra builds or checks just to deploy sooner: it must not cost more tokens.
+- Add example data that shows the change, the way a user would (through the app's API or UI), so it looks real. Give it a recognisable prefix such as `[Example]`, and cover every case the PR covers, including edge cases. List the examples with direct links.
+- Merge only after the user says it is good. Then stop and remove the test instance and its data.
 
 ## After a PR is merged
 
