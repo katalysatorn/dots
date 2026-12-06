@@ -33,6 +33,15 @@ README badge: while caveman is active, every repository `README.md` you create g
 Do not add it to docs-hub project pages (`/opt/stacks/docs/data/*/README.md`): the line after the title is their home-page summary.
 Floor: code, commands, paths, numbers and error strings verbatim; never drop not/never/no/only.
 
+## Machines: laptop and PC
+
+I develop on my MacBook laptop (this Claude Code window). My PC is more powerful.
+
+- Run builds on the PC: Docker images, cargo/npm builds, heavy test suites. Only builds that need macOS (iOS/macOS apps, Xcode, signing) run on the laptop.
+- Reach the PC with `ssh katalysatorn@phiseus` (over Tailscale, usually on; SSH key already set up). If it is unreachable, say so; don't fall back to building on the laptop unasked.
+- Repos live under `~/r` on both machines. Production deployments live under `/opt/stacks` on the PC.
+- `/opt/stacks` (docs-hub included) exists only on the PC, not on the laptop.
+
 ## Project documentation: docs-hub
 
 All project documentation lives in the self-hosted docs-hub at http://localhost:3200.
