@@ -55,6 +55,7 @@ It reloads live, so never restart its container for content changes.
   `curl -fsS -X PUT -H "Authorization: Bearer $(security find-generic-password -s docs-hub-token -w)" --data-binary @page.md "$DOCS_HUB_URL/api/raw/<project>/<path>.md"`
   (`DELETE` the same way removes; `GET /api/raw/...`, `/api/tree?project=<name>`, `/api/search?q=...` need no token).
 - Never print, echo, store in a variable or file, or write the token's value anywhere. Always reference it by variable name or the inline `security` call.
+- If docs-hub is unreachable (site down, or the PC off), skip the docs update. Add a line to the repo's `TODO.md` naming the project and pages to update, and say so in your reply. Don't queue writes or retry in a loop.
 - Conventions:
   1. Use one project folder per repo or service, named lowercase-kebab-case.
   2. Each project has a `README.md` that starts with `# Title`, then a one-paragraph summary (shown on the home page).
