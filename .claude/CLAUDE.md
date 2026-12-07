@@ -71,7 +71,8 @@ Everything is versioned with [Semantic Versioning 2.0.0](https://semver.org) (`M
 - Keep every version field in a repo in step (e.g. `Cargo.toml` and `package.json`), plus `Cargo.lock` / `package-lock.json`.
 - Say the new version and why in the PR description.
 - When PRs run in parallel, the one that merges second rebases and re-bumps from the version now on `main`.
-- After the PR merges, tag the merge commit `vX.Y.Z`, push the tag, and publish a GitHub release (`gh release create vX.Y.Z --generate-notes`). Images built from a tag get the version as their tag too.
+- From 1.0.0 on, keep a `CHANGELOG.md` in the repo root: newest first, one `## X.Y.Z (YYYY-MM-DD)` section per release with `### Added`, `### Changed`, `### Fixed` (and `### Removed` when needed), in plain words for users, with PR numbers. Write the section in the PR that bumps the version.
+- After the PR merges, tag the merge commit `vX.Y.Z`, push the tag, and publish a GitHub release. From 1.0.0 on, use the changelog section as the notes: `awk '/^## X.Y.Z /{f=1;next} /^## /{f=0} f' CHANGELOG.md | gh release create vX.Y.Z --notes-file -`. Below 1.0.0, use `--generate-notes`. Images built from a tag get the version as their tag too.
 
 ## Git, repos and licensing
 
