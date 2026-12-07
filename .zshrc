@@ -76,3 +76,6 @@ export PATH="$HOME/.local/bin:$PATH"
 # Shell integrations
 eval "$(fzf --zsh)"
 eval "$(zoxide init --cmd cd zsh)"
+
+# opencode
+export PATH=/Users/katalysatorn/.opencode/bin:$PATH
