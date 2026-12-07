@@ -130,3 +130,16 @@ Always try to save tokens wherever possible:
 - Batch independent steps into one command or one round of parallel tool calls.
 - Don't re-derive what's already known in the conversation, and keep replies short.
 - Don't spawn subagents or run heavy tools (full browser runs, image pulls, rebuilds) when a lighter check answers the question.
+
+Don't spawn subagents or run heavy tools (full browser runs, image pulls, rebuilds) when a lighter check answers the question.
+
+## Read TODOs after each reply
+
+After each reply, read all `TODO.md` files:
+
+- Workspace: `~/r/TODO.md`
+- Each repo under `~/r/<repo>/TODO.md` (if present)
+
+End your reply with the next 3 open items across all files, in file order. Kill items as you fix them. If fewer than 3 remain, list those and say the rest are empty.
+
+## Finishing a piece of work
