@@ -77,7 +77,9 @@ Everything is versioned with [Semantic Versioning 2.0.0](https://semver.org) (`M
 ## Git, repos and licensing
 
 - Always commit your work. Never leave changes uncommitted at the end of a task.
-- Commit changes that only edit a `TODO.md` directly on `main` and push them. No branch, PR or test instance needed.
+- Credit Claude as a contributor on every commit and PR you make, in every repo: end each commit message with a `Co-Authored-By: Claude <model> <noreply@anthropic.com>` trailer (the current model name, e.g. `Claude Sonnet 5.5`), and end each PR description with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Never skip it, also not for small or docs-only commits.
+- Planned work lives in **GitHub issues**, one per item, in the repo it belongs to. Title them `feat: …`, `fix: …` or `chore: …`, and label them (`enhancement`, `bug`, `parity`, `later`, `question`). Write new ideas as issues (`gh issue create`), never as TODO files in a repo. A PR that does an issue says `Closes #N` in its description, so merging closes it.
+- Work that belongs to no repo (machines, cross-repo chores) goes in the workspace `~/r/TODO.md`.
 - New GitHub repos are private unless the user says otherwise (`gh repo create <name> --private`).
 - License every project under the Katalysatorn Noncommercial License 1.0.0, unless the user says otherwise:
   - Copy `~/.claude/LICENSE.md` unchanged to the repo root as `LICENSE.md`. Never make a project-specific copy.
@@ -100,16 +102,16 @@ Re-read this file (`~/.claude/CLAUDE.md`) and the repo's `CLAUDE.md` before doin
 
 ## Finishing a piece of work
 
-When you finish a piece of work, end your reply with the next 3 open items across all `TODO.md` files: the workspace one (`~/r/TODO.md`) and each repo's. Take them in each file's order, and name the repo for each:
+When you finish a piece of work, end your reply with the next 3 open items: open items in `~/r/TODO.md` first, then open GitHub issues, oldest first (`gh search issues --owner katalysatorn --state open --sort created --order asc --limit 10 --json repository,number,title`). Name the repo and issue number for each:
 
 ```
 Next TODOs:
 1. ~/r: Turn the git-checkout stacks into plain deploy folders
-2. workouts: App first: native iOS app
-3. OneTicket: ...
+2. workouts-app#22: feat: sound and vibration when the rest is over
+3. OneTicket#88: feat: recurring tickets
 ```
 
-If fewer than 3 are open, list those and say the rest are empty.
+When the user has said which repos to focus on, take those first. If fewer than 3 are open, list those and say the rest are empty.
 
 ## Tests before every commit and PR
 
@@ -135,11 +137,15 @@ Don't spawn subagents or run heavy tools (full browser runs, image pulls, rebuil
 
 ## Read TODOs after each reply
 
-After each reply, read all `TODO.md` files:
+After each reply, read `~/r/TODO.md` and the open GitHub issues (as in "Finishing a piece of work"), and end with the next 3 open items. Close issues through `Closes #N` in the PR that does them, and tick off `~/r/TODO.md` items as you fix them. If fewer than 3 remain, list those and say the rest are empty.
 
-- Workspace: `~/r/TODO.md`
-- Each repo under `~/r/<repo>/TODO.md` (if present)
+## Keep instructions.md generic
 
-End your reply with the next 3 open items across all files, in file order. Kill items as you fix them. If fewer than 3 remain, list those and say the rest are empty.
+Each project's `instructions.md` is for any agent working in that repo. Do not leak environment specifics (paths, domains, hosts, identities). Keep it to:
+
+- What the project is
+- Code layout
+- Build/test commands
+- Releasing flow
 
 ## Finishing a piece of work
