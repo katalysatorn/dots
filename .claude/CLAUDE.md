@@ -40,7 +40,7 @@ I develop on my MacBook laptop (this Claude Code window). My PC is more powerful
 - Run builds on the PC: Docker images, cargo/npm builds, heavy test suites. Only builds that need macOS (iOS/macOS apps, Xcode, signing) run on the laptop.
 - Reach the PC with `ssh katalysatorn@phiseus` (over Tailscale, usually on; SSH key already set up). If it is unreachable, say so; don't fall back to building on the laptop unasked.
 - Repos live under `~/r` on both machines. Production deployments live under `/opt/stacks` on the PC.
-- Production only ever pulls published images from GHCR (`ghcr.io/katalysatorn/...`). No git checkouts and no local builds under `/opt/stacks`; build and test elsewhere.
+- Production only ever pulls published images from GHCR (`ghcr.io/katalysatorn-ai/...` for repos in the `katalysatorn-AI` org). No git checkouts and no local builds under `/opt/stacks`; build and test elsewhere.
 - There are no non-production instances. Test each change on a temporary test instance instead (see "Test instance for every PR").
 
 ## Project documentation: docs-hub
@@ -80,7 +80,7 @@ Everything is versioned with [Semantic Versioning 2.0.0](https://semver.org) (`M
 - Credit Claude as a contributor on every commit and PR you make, in every repo: end each commit message with a `Co-Authored-By: Claude <model> <noreply@anthropic.com>` trailer (the current model name, e.g. `Claude Sonnet 5.5`), and end each PR description with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Never skip it, also not for small or docs-only commits.
 - Planned work lives in **GitHub issues**, one per item, in the repo it belongs to. Title them `feat: …`, `fix: …` or `chore: …`, and label them (`enhancement`, `bug`, `parity`, `later`, `question`). Write new ideas as issues (`gh issue create`), never as TODO files in a repo. A PR that does an issue says `Closes #N` in its description, so merging closes it.
 - Work that belongs to no repo (machines, cross-repo chores) goes in the workspace `~/r/TODO.md`.
-- New GitHub repos are private unless the user says otherwise (`gh repo create <name> --private`).
+- Create every new repo you make under the `katalysatorn-AI` org, never under my personal `katalysatorn` account: that keeps AI-built work separate from my own (`gh repo create katalysatorn-AI/<name> --private`). New repos are private unless the user says otherwise. Images from them go to `ghcr.io/katalysatorn-ai/<image>`.
 - License every project under the Katalysatorn Noncommercial License 1.0.0, unless the user says otherwise:
   - Copy `~/.claude/LICENSE.md` unchanged to the repo root as `LICENSE.md`. Never make a project-specific copy.
   - Add a `## License` section to the README: source-available under the [Katalysatorn Noncommercial License 1.0.0](LICENSE.md); free for personal, hobby, study and research use, and for charities, schools, educational institutions and public research organizations; commercial and government use needs a paid license (email me@katalysatorn.xyz).
@@ -102,7 +102,7 @@ Re-read this file (`~/.claude/CLAUDE.md`) and the repo's `CLAUDE.md` before doin
 
 ## Finishing a piece of work
 
-When you finish a piece of work, end your reply with the next 3 open items: open items in `~/r/TODO.md` first, then open GitHub issues, oldest first (`gh search issues --owner katalysatorn --state open --sort created --order asc --limit 10 --json repository,number,title`). Name the repo and issue number for each:
+When you finish a piece of work, end your reply with the next 3 open items: open items in `~/r/TODO.md` first, then open GitHub issues, oldest first (`gh search issues --owner katalysatorn --owner katalysatorn-AI --state open --sort created --order asc --limit 10 --json repository,number,title`). Name the repo and issue number for each:
 
 ```
 Next TODOs:
