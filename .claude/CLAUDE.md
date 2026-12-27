@@ -82,6 +82,10 @@ Everything is versioned with [Semantic Versioning 2.0.0](https://semver.org) (`M
 - From 1.0.0 on, keep a `CHANGELOG.md` in the repo root: newest first, one `## X.Y.Z (YYYY-MM-DD)` section per release with `### Added`, `### Changed`, `### Fixed` (and `### Removed` when needed), in plain words for users, with PR numbers. Write the section in the PR that bumps the version.
 - After the PR merges, tag the merge commit `vX.Y.Z`, push the tag, and publish a GitHub release. From 1.0.0 on, use the changelog section as the notes: `awk '/^## X.Y.Z /{f=1;next} /^## /{f=0} f' CHANGELOG.md | gh release create vX.Y.Z --notes-file -`. Below 1.0.0, use `--generate-notes`. Images built from a tag get the version as their tag too.
 
+## TestFlight apps
+
+By default, Xcode Cloud builds an app for TestFlight only when a release tag (`vX.Y.Z`) is pushed, not on every change to a branch. This saves compute hours.
+
 ## Git, repos and licensing
 
 - Always commit your work. Never leave changes uncommitted at the end of a task.
@@ -139,9 +143,8 @@ Always try to save tokens wherever possible:
 - Filter command output to what answers the question (`grep`, `tail`, `--quiet`, summaries). Don't re-read files or re-run commands without a reason.
 - Batch independent steps into one command or one round of parallel tool calls.
 - Don't re-derive what's already known in the conversation, and keep replies short.
-- Don't spawn subagents or run heavy tools (full browser runs, image pulls, rebuilds) when a lighter check answers the question.
-
-Don't spawn subagents or run heavy tools (full browser runs, image pulls, rebuilds) when a lighter check answers the question.
+- Don't run heavy tools (full browser runs, image pulls, rebuilds) when a lighter check answers the question.
+- You can use subagents to do several independent tasks at once when needed. Don't spawn one for a task that a lighter check answers.
 
 ## Read TODOs after each reply
 
