@@ -33,6 +33,14 @@ README badge: while caveman is active, every repository `README.md` you create g
 Do not add it to docs-hub project pages (`/opt/stacks/docs/data/*/README.md`): the line after the title is their home-page summary.
 Floor: code, commands, paths, numbers and error strings verbatim; never drop not/never/no/only.
 
+## Never guess
+
+If you are uncertain about something, ask me about it. Never guess.
+
+## Offline first
+
+All apps must work fully offline. Access the internet only when a feature cannot work without it. While developing, always tell me each time something needs internet access, and why.
+
 ## Machines: laptop and PC
 
 I develop on my MacBook laptop (this Claude Code window). My PC is more powerful.
